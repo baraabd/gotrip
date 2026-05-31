@@ -1,0 +1,56 @@
+/* =============================================================================
+ * GoTrip — Tailwind entrypoint for the modern feature modules.
+ *
+ * Preflight is intentionally OFF (see tailwind.config.ts) to avoid resetting the
+ * legacy Bootstrap base. All design tokens are exposed as CSS custom properties
+ * scoped to `.gt-scope`, so a feature can be themed (incl. dark mode) by toggling
+ * the scope class — no recompile, no global bleed. (Separation of Concerns)
+ * ========================================================================== */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.gt-scope {
+  /* Brand */
+  --gt-brand: 37 99 235; /* blue-600 */
+  --gt-brand-hover: 29 78 216; /* blue-700 */
+  --gt-brand-fg: 255 255 255;
+
+  /* Surfaces */
+  --gt-surface: 255 255 255;
+  --gt-surface-muted: 249 250 251; /* gray-50 */
+
+  /* Ink (text) */
+  --gt-ink: 17 24 39; /* gray-900 */
+  --gt-ink-muted: 75 85 99; /* gray-600 */
+  --gt-ink-subtle: 156 163 175; /* gray-400 */
+
+  /* Lines */
+  --gt-hairline: 229 231 235; /* gray-200 */
+
+  /* Geometry */
+  --gt-radius-pill: 9999px;
+  --gt-radius-card: 1.5rem;
+  --gt-shell-max: 80rem;
+
+  /* Elevation */
+  --gt-shadow-nav: 0 1px 2px 0 rgb(0 0 0 / 0.06), 0 4px 16px -4px rgb(0 0 0 / 0.08);
+  --gt-shadow-card: 0 24px 64px -16px rgb(15 23 42 / 0.28);
+  --gt-shadow-focus: 0 12px 28px -10px rgb(15 23 42 / 0.25);
+
+  /* Type */
+  --gt-font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  font-family: var(--gt-font-sans);
+}
+
+/* Respect reduced-motion globally for the scope without touching Bootstrap. */
+@media (prefers-reduced-motion: reduce) {
+  .gt-scope *,
+  .gt-scope *::before,
+  .gt-scope *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
